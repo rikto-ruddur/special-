@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Eid Mubarak 🌙</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#000;
+color:white;
+overflow-x:hidden;
+overflow-y:auto;
+min-height:100vh;
+}
+
+/* Stars */
+.stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(white 1px,transparent 1px);
+background-size:60px 60px;
+opacity:.25;
+animation:starMove 30s linear infinite;
+z-index:-3;
+}
+
+@keyframes starMove{
+from{transform:translateY(0)}
+to{transform:translateY(-300px)}
+}
+
+/* Moon */
+.moon{
+position:fixed;
+top:50px;
+right:40px;
+width:80px;
+height:80px;
+border-radius:50%;
+background:white;
+box-shadow:0 0 40px white;
+animation:float 5s ease-in-out infinite;
+z-index:-2;
+}
+
+@keyframes float{
+50%{
+transform:translateY(15px);
+}
+}
+
+/* Mosque */
+.mosque{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:160px;
+background:#090909;
+clip-path: polygon(
+0% 100%,0% 60%,10% 60%,15% 35%,20% 60%,
+35% 60%,50% 20%,65% 60%,80% 60%,85% 35%,
+90% 60%,100% 60%,100% 100%);
+z-index:-1;
+}
+
+/* Login */
+#login{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+gap:10px;
+background:black;
+z-index:10;
+}
+
+.loginTitle{
+font-size:26px;
+text-shadow:0 0 20px #ff0066;
+}
+
+input{
+width:240px;
+padding:12px;
+border:none;
+border-radius:12px;
+outline:none;
+margin:5px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:12px;
+background:#ff0055;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* Main */
+#main{
+display:none;
+padding-bottom:250px;
+}
+
+/* Note */
+#note{
+width:90%;
+margin:auto;
+padding-top:140px;
+padding-bottom:40px;
+font-size:18px;
+line-height:1.9;
+white-space:pre-line;
+text-align:center;
+text-shadow:0 0 10px #ff0077;
+}
+
+/* Form hidden initially */
+#formBox{
+display:none;
+width:90%;
+margin:auto;
+flex-direction:column;
+align-items:center;
+gap:10px;
+padding-bottom:50px;
+}
+
+/* Fireworks */
+.fire{
+position:fixed;
+font-size:22px;
+animation:boom 1s linear forwards;
+}
+
+@keyframes boom{
+0%{
+opacity:1;
+transform:scale(.2);
+}
+100%{
+opacity:0;
+transform:scale(2);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+<div class="mosque"></div>
+
+<!-- Login -->
+<div id="login">
+
+<h2 class="loginTitle">
+🌙 Eid Login
+</h2>
+
+<input id="u" placeholder="Username">
+
+<input id="p"
+type="password"
+placeholder="Password">
+
+<button onclick="go()">
+Enter
+</button>
+
+</div>
+
+<!-- Main -->
+<div id="main">
+
+<div id="note"></div>
+
+<div id="formBox">
+
+<input id="name"
+placeholder="Your Name">
+
+<input id="bkash"
+placeholder="Your bKash Number">
+
+<button onclick="send()">
+Send Eid Salami 💖
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function go(){
+
+let u=
+document.getElementById("u").value;
+
+let p=
+document.getElementById("p").value;
+
+if(
+u=="rikto"
+&&
+p=="oishi"
+){
+
+login.style.display=
+"none";
+
+main.style.display=
+"block";
+
+typing();
+
+firework();
+
+}
+else{
+
+alert(
+"Wrong Login"
+);
+
+}
+
+}
+
+/* Emotional Eid Note */
+
+let text=`🌙 Eid Mubarak 🌙
+
+Today is not just a celebration...
+
+Today is a day of happiness, smiles and remembering special people 💖
+
+And on this beautiful day,
+I want to tell you something...
+
+Some people enter our life unexpectedly...
+
+and slowly become a beautiful part of our heart ✨
+
+You are one of them...
+
+No matter how much time changes...
+
+No matter how busy life becomes...
+
+Some bonds are simply different 🌙
+
+Maybe we don't talk every moment...
+
+Maybe we don't meet every day...
+
+But real friendship never fades ❤️
+
+I truly hope our friendship always stays like this...
+
+Through happiness...
+Through difficult times...
+Through every moment 💫
+
+And hey...
+
+Have lots and lots of fun this Eid ✨
+
+Smile more...
+Travel more...
+Take lots of pictures 📸
+
+Spend beautiful time with your family...
+
+Eat lots of delicious food 😄
+
+And don't forget to collect Eidi 💸
+
+Stay happy...
+Stay blessed...
+Keep smiling always 🌸
+
+Because some people are truly special...
+
+And you are one of them ✨
+
+🌙 Eid Mubarak 🌙`;
+
+function typing(){
+
+let i=0;
+
+let x=
+setInterval(()=>{
+
+note.innerHTML+=text[i];
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(x);
+
+/* Show form AFTER note */
+document.getElementById(
+"formBox"
+).style.display="flex";
+
+}
+
+},25);
+
+}
+
+/* Fireworks */
+
+function firework(){
+
+setInterval(()=>{
+
+let f=
+document.createElement(
+"div"
+);
+
+f.className=
+"fire";
+
+f.innerHTML="💥";
+
+f.style.left=
+Math.random()*100+"vw";
+
+f.style.top=
+Math.random()*70+"vh";
+
+document.body.appendChild(f);
+
+setTimeout(()=>{
+
+f.remove()
+
+},1000);
+
+},800);
+
+}
+
+/* WhatsApp */
+
+function send(){
+
+let name=
+document.getElementById(
+"name"
+).value;
+
+let bkash=
+document.getElementById(
+"bkash"
+).value;
+
+let msg=
+`🌙 Eid Salami 💖
+
+Name: ${name}
+
+bKash Number: ${bkash}
+
+Eid Mubarak ✨`;
+
+window.open(
+`https://wa.me/8801726269620?text=${encodeURIComponent(msg)}`
+);
+
+}
+
+</script>
+
+</body>
+</html>
